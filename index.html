@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLAIDEMC — Minecraft Сервер</title>
+  <meta name="description" content="Официальный сайт Minecraft сервера BLAIDEMC (blaidemc.aternos.me). Онлайн, как зайти, привилегии и донат." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0d17;
+      --bg-mid: #161a30;
+      --glass: rgba(20, 24, 46, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --accent: #ff9d3b;
+      --accent-glow: rgba(255, 157, 59, 0.45);
+      --accent-2: #5eead4;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --online: #22c55e;
+      --offline: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 157, 59, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 25%, rgba(94, 234, 212, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.18), transparent 50%),
+        linear-gradient(180deg, #0b0d17 0%, #12162b 50%, #090b12 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Атмосферные частицы и лучи (шейдер-эффект) */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sunbeam {
+      position: absolute;
+      top: -20%;
+      left: 15%;
+      width: 35vw;
+      height: 140vh;
+      background: linear-gradient(180deg, rgba(255, 180, 90, 0.08), transparent 70%);
+      transform: rotate(24deg);
+      filter: blur(28px);
+      animation: beamSway 12s ease-in-out infinite alternate;
+    }
