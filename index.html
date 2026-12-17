@@ -3,12 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blaidemc</title>
+  <title>Blaidemc — Сервер и FriendShield</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0b1020;
+      color: #eef2ff;
+      line-height: 1.5;
+      padding: 20px 14px 44px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: #131b33; border: 1px solid #2a3b69;
+      border-radius: 14px; padding: 14px 18px; margin-bottom: 16px;
+    }
+    .logo { font-size: 20px; font-weight: 800; }
+    .logo span { color: #38bdf8; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav a {
+      color: #cbd5e1; text-decoration: none; font-size: 14px;
+      padding: 6px 10px; border-radius: 8px; background: #1b2647;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px; margin-bottom: 16px;
+    }
+    .card {
+      background: #131b33; border: 1px solid #2a3b69;
+      border-radius: 14px; padding: 18px;
+    }
+    .head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px;
+    }
+    h2 { font-size: 19px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: #1e3a5f; color: #7dd3fc;
+    }
+    .pill.ok { background: #14532d; color: #86efac; }
+    .pill.off { background: #451a1a; color: #fca5a5; }
+    .muted { color: #a5b4fc; font-size: 14px; margin-bottom: 12px; }
+    .ip-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #0b1020; border: 1px solid #2a3b69; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px; font-family: Consolas, monospace;
+    }
+    .list { margin: 0 0 14px 18px; color: #cbd5e1; font-size: 14px; }
+    .list li { margin-bottom: 4px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; border: 1px solid #38bdf8; background: #1d4ed8;
+      color: #fff; font-weight: 700; font-size: 14px; padding: 9px 14px;
+      border-radius: 10px; cursor: pointer;
+    }
+    .btn.alt { background: #1b2647; border-color: #475569; color: #e2e8f0; }
+    .btn.go { background: #15803d; border-color: #4ade80; }
+    .ranks {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .rank {
+      background: #0b1020; border: 1px solid #2a3b69;
+      border-radius: 12px; padding: 14px 10px; text-align: center;
+    }
+    .rank-name { color: #38bdf8; font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+    .rank-price { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .foot { text-align: center; color: #94a3b8; font-size: 13px; margin-top: 20px; }
+  </style>
 </head>
-<body style="background:#0b1020;color:#ffffff;font-family:sans-serif;padding:24px;">
-  <h1>BLAIDE MC</h1>
-  <p>IP: <b>blaidemc.aternos.me</b></p>
-  <p><a href="https://blaideshopp.trademc.org/" style="color:#38bdf8;">Магазин доната</a></p>
-  <p><a href="https://github.com/askir288-cmd/FriendShield-v2/releases/latest" style="color:#4ade80;">Скачать FriendShield v1.0</a></p>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="logo">BLAIDE<span>MC</span></div>
+      <nav class="nav">
+        <a href="#server">Сервер</a>
+        <a href="#fs">FriendShield</a>
+        <a href="#ranks">Привилегии</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="server">
+        <div class="head">
+          <h2>Сервер</h2>
+          <span class="pill" id="srvPill">Проверка</span>
+        </div>
+        <p class="muted" id="srvDesc">Проверяем статус сервера...</p>
+        <div class="ip-box">
+          <span id="srvIp">blaidemc.aternos.me</span>
+          <button class="btn alt" type="button" id="copyBtn">Копировать</button>
+        </div>
+        <div class="btns">
+          <button class="btn" type="button" id="refreshBtn">Обновить</button>
+          <a class="btn alt" id="shopBtn" href="https://blaideshopp.trademc.org/" target="_blank" rel="noopener">Магазин</a>
+        </div>
+      </section>
+
+      <section class="card" id="fs">
+        <div class="head">
+          <h2>FriendShield</h2>
+          <span class="pill ok">v1.0</span>
+        </div>
+        <p class="muted">Утилита для очистки и подготовки системы на ПК и Android.</p>
+        <ul class="list">
+          <li><strong>ПК:</strong> очистка TEMP и корзины, отчёт и журнал.</li>
+          <li><strong>Android:</strong> очистка кэша, оценка ОЗУ и батареи.</li>
+        </ul>
+        <div class="btns">
+          <a class="btn go" id="dlPc" href="https://github.com/askir288-cmd/FriendShield-v2/releases/latest" target="_blank" rel="noopener">PC (.exe)</a>
+          <a class="btn" id="dlApk" href="https://github.com/askir288-cmd/FriendShield-v2/releases/latest" target="_blank" rel="noopener">Android (.apk)</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="ranks">
+      <div class="head">
+        <h2>Привилегии</h2>
+        <span class="pill">TradeMC</span>
+      </div>
+      <p class="muted">Выбери ранг для перехода в магазин сервера.</p>
+      <div class="ranks" id="ranksGrid"></div>
+    </section>
+
+    <div class="foot">Blaidemc • FriendShield v1.0</div>
+  </div>
+
+  <script>
+    const CFG = {
+      ip: "blaidemc.aternos.me",
+      shop: "https://blaideshopp.trademc.org/",
+      release: "https://github.com/askir288-cmd/FriendShield-v2/releases/latest",
+      ranks: [
+        { name: "PLUS", price: "25 ₽" },
+        { name: "ZET", price: "50 ₽" },
+        { name: "NENSIS", price: "75 ₽" },
+        { name: "ANGEL", price: "150 ₽" },
+        { name: "PIKA", price: "175 ₽" },
+        { name: "KABAIT", price: "200 ₽" }
+      ]
+    };
+
+    document.getElementById("srvIp").textContent = CFG.ip;
+    document.getElementById("shopBtn").href = CFG.shop;
+    document.getElementById("dlPc").href = CFG.release;
+    document.getElementById("dlApk").href = CFG.release;
+
+    const grid = document.getElementById("ranksGrid");
+    for (const r of CFG.ranks) {
+      const el = document.createElement("div");
+      el.className = "rank";
+      el.innerHTML = `<div class="rank-name">${r.name}</div><div class="rank-price">${r.price}</div><a class="btn" href="${CFG.shop}" target="_blank" rel="noopener">Купить</a>`;
+      grid.appendChild(el);
+    }
+
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(CFG.ip); copyBtn.textContent = "Готово"; }
+      catch { copyBtn.textContent = CFG.ip; }
+      setTimeout(() => { copyBtn.textContent = "Копировать"; }, 1600);
+    });
+
+    async function checkServer() {
+      const pill = document.getElementById("srvPill");
+      const desc = document.getElementById("srvDesc");
+      pill.className = "pill";
+      pill.textContent = "Проверка";
+      try {
+        const res = await fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(CFG.ip));
+        const d = await res.json();
+        if (d && d.online) {
+          pill.className = "pill ok";
+          pill.textContent = "Онлайн";
+          desc.textContent = `Игроков: ${d.players ? `${d.players.online}/${d.players.max}` : "0/0"}${d.version ? " • " + d.version : ""}`;
+        } else {
+          pill.className = "pill off";
+          pill.textContent = "Оффлайн";
+          desc.textContent = "Сервер сейчас выключен.";
+        }
+      } catch {
+        pill.className = "pill off";
+        pill.textContent = "Оффлайн";
+        desc.textContent = "Не удалось получить статус.";
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", checkServer);
+    checkServer();
+  </script>
 </body>
 </html>
