@@ -3,565 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="Zccqx2a2gMOd8M214LM1-zRw7rNqDnqstfeUU4q0KyA" />
-  <title>BLAIDEMC — Minecraft Сервер</title>
-  <meta name="description" content="Официальный сайт Minecraft сервера BLAIDEMC (blaidemc.aternos.me). Онлайн, как зайти, привилегии и донат." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Blaidemc — Сервер & FriendShield</title>
   <style>
     :root {
-      --bg-deep: #0b0d17;
-      --bg-mid: #161a30;
-      --glass: rgba(20, 24, 46, 0.58);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --accent: #ff9d3b;
-      --accent-glow: rgba(255, 157, 59, 0.45);
-      --accent-2: #5eead4;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --online: #22c55e;
-      --offline: #ef4444;
+      --bg: #0b0f17;
+      --card: rgba(17, 24, 39, 0.85);
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #22c55e;
+      --off: #ef4444;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
       background:
-        radial-gradient(circle at 20% 15%, rgba(255, 157, 59, 0.18), transparent 40%),
-        radial-gradient(circle at 80% 25%, rgba(94, 234, 212, 0.14), transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.18), transparent 50%),
-        linear-gradient(180deg, #0b0d17 0%, #12162b 50%, #090b12 100%);
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 35%),
+        var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
-    /* Атмосферные частицы и лучи (шейдер-эффект) */
-    .bg-particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .sunbeam {
-      position: absolute;
-      top: -20%;
-      left: 15%;
-      width: 35vw;
-      height: 140vh;
-      background: linear-gradient(180deg, rgba(255, 180, 90, 0.08), transparent 70%);
-      transform: rotate(24deg);
-      filter: blur(28px);
-      animation: beamSway 12s ease-in-out infinite alternate;
-    }
-
-    @keyframes beamSway {
-      0% { transform: rotate(20deg) translateX(-20px); opacity: 0.6; }
-      100% { transform: rotate(28deg) translateX(40px); opacity: 1; }
-    }
-
-    .lantern-dot {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffe4b5 0%, #ff9d3b 50%, transparent 100%);
-      opacity: 0.6;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.6; }
-      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-    }
-
-    /* Основной контейнер */
-    .wrapper {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 20px 60px;
+      padding: 24px 18px 60px;
     }
 
-    /* Шапка */
     header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
       flex-wrap: wrap;
-      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
     }
 
     .brand {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.5rem;
-      letter-spacing: 1px;
-      color: #fff;
-      text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand span {
-      color: var(--accent);
-      text-shadow: 0 0 18px var(--accent-glow);
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
     }
 
     nav {
       display: flex;
-      gap: 18px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: 0.2s;
     }
 
     nav a:hover {
-      color: #fff;
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(56, 189, 248, 0.08);
     }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 56px 16px 48px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #f59e0b;
-      box-shadow: 0 0 10px #f59e0b;
-    }
-
-    .dot.online {
-      background: var(--online);
-      box-shadow: 0 0 12px var(--online);
-    }
-
-    .dot.offline {
-      background: var(--offline);
-      box-shadow: 0 0 12px var(--offline);
-    }
-
-    h1 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2.4rem, 7vw, 4.4rem);
-      font-weight: 900;
-      letter-spacing: -1px;
-      line-height: 1.08;
-      margin-bottom: 16px;
-      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    h1 .glow {
-      background: linear-gradient(90deg, #ffbe76, #ff9d3b, #5eead4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 30px;
-      font-size: 1.05rem;
-    }
-
-    .ip-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(10, 12, 24, 0.72);
-      border: 1px solid rgba(255, 157, 59, 0.4);
-      backdrop-filter: blur(14px);
-      padding: 10px 12px 10px 20px;
-      border-radius: 16px;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-      flex-wrap: wrap;
-      justify-content: center;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
       margin-bottom: 22px;
     }
 
-    .ip-text {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: #fff;
-      letter-spacing: 0.4px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 11px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ff9d3b, #ff6b35);
-      color: #111;
-      box-shadow: 0 6px 20px var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      box-shadow: 0 8px 28px rgba(255, 157, 59, 0.65);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: var(--glass);
-      color: #fff;
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(10px);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Секции */
-    section {
-      margin-top: 64px;
-    }
-
-    .section-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.85rem;
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 30px;
-      font-size: 0.98rem;
-    }
-
-    /* Карточки */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
     .card {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(14px);
-      border-radius: 20px;
-      padding: 24px;
-      transition: transform 0.2s, border-color 0.2s;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 157, 59, 0.45);
-    }
-
-    .step-num {
-      display: inline-block;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--accent);
-      background: rgba(255, 157, 59, 0.15);
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-family: 'Montserrat', sans-serif;
+    .card h2 {
       font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Донат-карточки */
-    .rank-card {
+      margin-bottom: 10px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      text-align: center;
-      padding: 26px 20px;
+      gap: 8px;
     }
 
-    .rank-name {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 1.4rem;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-    }
-
-    .rank-price {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 1.7rem;
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
-      margin-bottom: 14px;
     }
 
-    .rank-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
-
-    /* Футер */
-    footer {
-      margin-top: 72px;
-      padding-top: 24px;
-      border-top: 1px solid var(--glass-border);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Тост уведомление */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #111827;
-      color: #fff;
-      border: 1px solid rgba(94, 234, 212, 0.45);
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
-</head>
-<body>
-  <div class="bg-particles" id="particles">
-    <div class="sunbeam"></div>
-  </div>
-
-  <div class="wrapper">
-    <header>
-      <a href="#" class="brand">BLAIDE<span>MC</span></a>
-      <nav>
-        <a href="#join">Как зайти</a>
-        <a href="#donate">Привилегии</a>
-        <a href="#shield">FriendShield</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="status-pill">
-          <span class="dot" id="statusDot"></span>
-          <span id="statusText">Проверка статуса сервера...</span>
-        </div>
-
-        <h1>Добро пожаловать на <span class="glow">BLAIDEMC</span></h1>
-        <p>Атмосферный Minecraft сервер с уникальными механиками, честным балансом и живым сообществом. Заходи и начинай играть прямо сейчас.</p>
-
-        <div class="ip-bar">
-          <span class="ip-text" id="serverIp">blaidemc.aternos.me</span>
-          <button class="btn btn-primary" onclick="copyIP()">Скопировать IP</button>
-        </div>
-
-        <div class="hero-actions">
-          <a href="#donate" class="btn btn-ghost">Выбрать привилегию</a>
-          <a href="https://blaideshopp.trademc.org/" target="_blank" rel="noopener" class="btn btn-primary" id="heroDonateBtn">Открыть магазин</a>
-        </div>
-      </section>
-
-      <section id="join">
-        <h2 class="section-title">Как зайти на сервер</h2>
-        <p class="section-sub">Всего три простых шага, чтобы подключиться к игре</p>
-        <div class="grid">
-          <div class="card">
-            <span class="step-num">ШАГ 1</span>
-            <h3>Скопируй IP</h3>
-            <p>Нажми кнопку «Скопировать IP» выше — адрес <strong>blaidemc.aternos.me</strong> попадёт в буфер обмена.</p>
-          </div>
-          <div class="card">
-            <span class="step-num">ШАГ 2</span>
-            <h3>Добавь сервер</h3>
-            <p>Открой Minecraft → Сетевая игра → Добавить сервер и вставь скопированный адрес.</p>
-          </div>
-          <div class="card">
-            <span class="step-num">ШАГ 3</span>
-            <h3>Заходи и играй</h3>
-            <p>Выбери BLAIDEMC в списке серверов и подключайся. Если сервер спит — подожди немного запуска.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="donate">
-        <h2 class="section-title">Привилегии сервера</h2>
-        <p class="section-sub">Поддержи развитие проекта через официальный магазин TradeMC</p>
-        <div class="grid" id="ranksGrid"></div>
-      </section>
-
-      <section id="shield">
-        <div class="card" style="text-align: center; padding: 32px 24px;">
-          <span class="step-num">ПРОЕКТ</span>
-          <h3>FriendShield</h3>
-          <p style="max-width: 640px; margin: 10px auto 0;">
-            Дополнительный проект экосистемы BLAIDEMC для защиты и удобства игроков. Разработка и обновления продолжаются.
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>© <span id="year"></span> BLAIDEMC · IP: blaidemc.aternos.me · Не является официальным продуктом Mojang.</p>
-    </footer>
-  </div>
-
-  <div class="toast" id="toast">IP скопирован: blaidemc.aternos.me</div>
-
-  <script>
-    const CONFIG = {
-      ip: "blaidemc.aternos.me",
-      shopUrl: "https://blaideshopp.trademc.org/",
-      pollIntervalMs: 30000,
-      ranks: [
-        { name: "PLUS", price: "25 ₽", color: "#93c5fd", desc: "Стартовая поддержка сервера и приятные бонусы." },
-        { name: "ZET", price: "50 ₽", color: "#5eead4", desc: "Расширенные возможности и выделение в чате." },
-        { name: "NENSIS", price: "75 ₽", color: "#c4b5fd", desc: "Отличный баланс возможностей для активной игры." },
-        { name: "ANGEL", price: "150 ₽", color: "#fde68a", desc: "Продвинутая привилегия с крутыми командами." },
-        { name: "PIKA", price: "175 ₽", color: "#fca5a5", desc: "Высокий статус и максимум комфорта на сервере." },
-        { name: "KABAIT", price: "200 ₽", color: "#ff9d3b", desc: "Топовая привилегия для настоящих легенд BLAIDEMC." }
-      ]
-    };
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("serverIp").textContent = CONFIG.ip;
-    document.getElementById("heroDonateBtn").href = CONFIG.shopUrl;
-
-    const ranksGrid = document.getElementById("ranksGrid");
-    ranksGrid.innerHTML = CONFIG.ranks.map(r => `
-      <div class="card rank-card">
-        <div>
-          <div class="rank-name" style="color:${r.color}">${r.name}</div>
-          <div class="rank-price">${r.price}</div>
-          <div class="rank-desc">${r.desc}</div>
-        </div>
-        <a class="btn btn-primary" href="${CONFIG.shopUrl}" target="_blank" rel="noopener">Купить ${r.name}</a>
-      </div>
-    `).join("");
-
-    function copyIP() {
-      navigator.clipboard.writeText(CONFIG.ip).then(() => showToast("IP скопирован: " + CONFIG.ip))
-        .catch(() => showToast("Скопируй вручную: " + CONFIG.ip));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
-    }
-
-    async function checkStatus() {
-      const dot = document.getElementById("statusDot");
-      const text = document.getElementById("statusText");
-      try {
-        const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(CONFIG.ip)}`);
-        const data = await res.json();
-        const verStr = String(data?.version || "");
-        const isActuallyOnline = Boolean(data && data.online) && !/offline/i.test(verStr);
-        if (isActuallyOnline) {
-          dot.className = "dot online";
-          const online = data.players?.online ?? 0;
-          const max = data.players?.max ?? 0;
-          const ver = verStr ? ` · v${verStr}` : "";
-          text.textContent = `Сервер онлайн: ${online}/${max}${ver}`;
-        } else {
-          dot.className = "dot offline";
-          text.textContent = "Сервер сейчас офлайн";
-        }
-      } catch (e) {
-        dot.className = "dot offline";
-        text.textContent = "Сервер сейчас офлайн";
-      }
-    }
-
-    checkStatus();
-    setInterval(checkStatus, CONFIG.pollIntervalMs);
-
-    const particles = document.getElementById("particles");
-    for (let i = 0; i < 18; i++) {
-      const d = document.createElement("div");
-      d.className = "lantern-dot";
-      const size = Math.random() * 6 + 3;
-      d.style.width = size + "px";
-      d.style.height = size + "px";
-      d.style.left = Math.random() * 100 + "vw";
-      d.style.animationDuration = (Math.random() * 14 + 10) + "s";
-      d.style.animationDelay = (-Math.random() * 20) + "s";
-      particles.appendChild(d);
-    }
-  </script>
-</body>
-</html>
+    .badge.ok {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 9
