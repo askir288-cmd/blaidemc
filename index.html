@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="Zccqx2a2gMOd8M214LM1-zRw7rNqDnqstfeUU4q0KyA" />
   <title>BLAIDEMC — Minecraft Сервер</title>
   <meta name="description" content="Официальный сайт Minecraft сервера BLAIDEMC (blaidemc.aternos.me). Онлайн, как зайти, привилегии и донат." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -266,13 +267,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
     /* Секции */
     section {
       margin-top: 64px;
@@ -505,7 +499,6 @@
     document.getElementById("serverIp").textContent = CONFIG.ip;
     document.getElementById("heroDonateBtn").href = CONFIG.shopUrl;
 
-    // Рендер привилегий
     const ranksGrid = document.getElementById("ranksGrid");
     ranksGrid.innerHTML = CONFIG.ranks.map(r => `
       <div class="card rank-card">
@@ -518,7 +511,6 @@
       </div>
     `).join("");
 
-    // Копирование IP
     function copyIP() {
       navigator.clipboard.writeText(CONFIG.ip).then(() => showToast("IP скопирован: " + CONFIG.ip))
         .catch(() => showToast("Скопируй вручную: " + CONFIG.ip));
@@ -531,33 +523,33 @@
       setTimeout(() => t.classList.remove("show"), 2500);
     }
 
-    // Проверка онлайна через api.mcsrvstat.us
     async function checkStatus() {
       const dot = document.getElementById("statusDot");
       const text = document.getElementById("statusText");
       try {
         const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(CONFIG.ip)}`);
         const data = await res.json();
-        if (data && data.online) {
+        const verStr = String(data?.version || "");
+        const isActuallyOnline = Boolean(data && data.online) && !/offline/i.test(verStr);
+        if (isActuallyOnline) {
           dot.className = "dot online";
           const online = data.players?.online ?? 0;
           const max = data.players?.max ?? 0;
-          const ver = data.version ? ` · v${data.version}` : "";
+          const ver = verStr ? ` · v${verStr}` : "";
           text.textContent = `Сервер онлайн: ${online}/${max}${ver}`;
         } else {
           dot.className = "dot offline";
           text.textContent = "Сервер сейчас офлайн";
         }
       } catch (e) {
-        dot.className = "dot";
-        text.textContent = "Не удалось проверить статус";
+        dot.className = "dot offline";
+        text.textContent = "Сервер сейчас офлайн";
       }
     }
 
     checkStatus();
     setInterval(checkStatus, CONFIG.pollIntervalMs);
 
-    // Генерация летающих огоньков
     const particles = document.getElementById("particles");
     for (let i = 0; i < 18; i++) {
       const d = document.createElement("div");
