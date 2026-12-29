@@ -84,9 +84,11 @@
       border-radius: 12px; padding: 14px 10px; text-align: center;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .rank.case { border-color: #f59e0b; }
+    .rank.top { border-color: #f59e0b; box-shadow: 0 0 14px rgba(245, 158, 11, 0.22); }
+    .rank.case { border-color: #a855f7; }
     .rank-name { color: #38bdf8; font-weight: 800; font-size: 16px; margin-bottom: 4px; }
-    .rank.case .rank-name { color: #fbbf24; }
+    .rank.top .rank-name { color: #fbbf24; }
+    .rank.case .rank-name { color: #c084fc; }
     .rank-price { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
     .sec-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -238,9 +240,9 @@
     <section class="card" id="ranks">
       <div class="head">
         <h2>Привилегии и Донат</h2>
-        <span class="pill">TradeMC • Актуальные цены</span>
+        <span class="pill">TradeMC • По возрастанию силы</span>
       </div>
-      <p class="muted">Выберите привилегию или донат-кейс для перехода к оплате в магазине сервера.</p>
+      <p class="muted">Привилегии от начальной (донат+) до самой максимальной (kabait) и донат-кейс.</p>
       <div class="ranks" id="ranksGrid"></div>
     </section>
 
@@ -424,9 +426,9 @@
         { name: "донат+", price: "25 ₽" },
         { name: "ZET", price: "50 ₽" },
         { name: "NENSIS", price: "75 ₽" },
-        { name: "kabait", price: "99 ₽" },
         { name: "ANGEL", price: "120 ₽" },
-        { name: "pika", price: "200 ₽" },
+        { name: "pika", price: "150 ₽" },
+        { name: "kabait", price: "200 ₽", isTop: true },
         { name: "донат кейс", price: "33 ₽", isCase: true }
       ]
     };
@@ -462,7 +464,7 @@
           <h3>1. Правила использования</h3>
           <p>Пользователь обязуется соблюдать регламент игрового сервера Blaidemc (пункты 1–30), не использовать вредоносное ПО и не предпринимать попыток взлома инфраструктуры.</p>
           <h3>2. Привилегии и возврат средств</h3>
-          <p>Покупка привилегий (донат+, ZET, NENSIS, kabait, ANGEL, pika, донат кейс) является добровольной поддержкой проекта с получением внутриигровых бонусов. После активации услуги на аккаунт возврат средств не производится.</p>
+          <p>Покупка привилегий (донат+, ZET, NENSIS, ANGEL, pika, kabait, донат кейс) является добровольной поддержкой проекта с получением внутриигровых бонусов. После активации услуги на аккаунт возврат средств не производится.</p>
         `
       }
     };
@@ -479,7 +481,7 @@
     const grid = document.getElementById("ranksGrid");
     for (const r of CFG.ranks) {
       const el = document.createElement("div");
-      el.className = "rank" + (r.isCase ? " case" : "");
+      el.className = "rank" + (r.isTop ? " top" : "") + (r.isCase ? " case" : "");
       el.innerHTML = `<div><div class="rank-name">${r.name}</div><div class="rank-price">${r.price}</div></div><a class="btn" href="${CFG.shop}" target="_blank" rel="noopener">Купить</a>`;
       grid.appendChild(el);
     }
