@@ -245,7 +245,7 @@
         <div class="btns">
           <button class="btn" type="button" id="refreshBtn">Обновить</button>
           <a class="btn alt" id="shopBtn" href="https://trademc.org" target="_blank" rel="noopener">Магазин</a>
-          <a class="btn discord" id="dcBtn" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+          <a class="btn discord" id="dcBtn" href="https://discord.gg/SayEGGmse" target="_blank" rel="noopener">Discord</a>
         </div>
       </section>
 
@@ -394,7 +394,7 @@
 
     <footer class="foot">
       <div class="foot-links">
-        <a id="footDc" href="https://discord.com" target="_blank" rel="noopener">Discord сервера</a>
+        <a id="footDc" href="https://discord.gg/SayEGGmse" target="_blank" rel="noopener">Discord сервера</a>
         <button type="button" onclick="openDoc('privacy')">Политика конфиденциальности</button>
         <button type="button" onclick="openDoc('cookies')">Файлы Cookie</button>
         <button type="button" onclick="openDoc('terms')">Пользовательское соглашение</button>
@@ -444,11 +444,10 @@
   </div>
 
   <script>
-    // ВСТАВЬТЕ СЮДА СВОЮ ССЫЛКУ НА DISCORD
     const CFG = {
       ip: "blaidemc.aternos.me",
       shop: "https://trademc.org",
-      discord: "https://discord.com",
+      discord: "https://discord.gg/SayEGGmse",
       release: "https://github.com",
       ranks: [
         { name: "донат+", price: "25 ₽" },
@@ -614,7 +613,6 @@
 
     document.getElementById("refreshBtn").addEventListener("click", checkServer);
     checkServer();
-    // Автообновление статуса каждые 30 секунд
     setInterval(checkServer, 30000);
     initCryptoSession();
   </script>
