@@ -38,25 +38,56 @@
     .card {
       background: #131b33; border: 1px solid #2a3b69;
       border-radius: 14px; padding: 18px; margin-bottom: 16px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
     .grid .card { margin-bottom: 0; }
+
+    /* Подсветка всей карточки сервера: зелёная при онлайне, красная при оффлайне */
+    .card.srv-online {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, #102a1e 0%, #131b33 100%);
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.25);
+    }
+    .card.srv-offline {
+      border-color: #ef4444;
+      background: linear-gradient(180deg, #2b1218 0%, #131b33 100%);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.25);
+    }
+
     .head {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; margin-bottom: 8px;
     }
     h2 { font-size: 19px; }
     .pill {
-      font-size: 12px; font-weight: 700; padding: 4px 10px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 800; padding: 5px 12px;
       border-radius: 999px; background: #1e3a5f; color: #7dd3fc;
+      text-transform: uppercase; letter-spacing: 0.4px;
     }
-    .pill.ok { background: #14532d; color: #86efac; }
-    .pill.off { background: #451a1a; color: #fca5a5; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+    }
+    .pill.ok {
+      background: #14532d; color: #4ade80; border: 1px solid #22c55e;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+    }
+    .pill.off {
+      background: #450a0a; color: #f87171; border: 1px solid #ef4444;
+      box-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+    }
     .muted { color: #a5b4fc; font-size: 14px; margin-bottom: 12px; }
+    .srv-online .muted { color: #86efac; font-weight: 600; }
+    .srv-offline .muted { color: #fca5a5; font-weight: 600; }
+
     .ip-box {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #0b1020; border: 1px solid #2a3b69; border-radius: 10px;
       padding: 10px 12px; margin-bottom: 12px; font-family: Consolas, monospace;
     }
+    .srv-online .ip-box { border-color: #166534; }
+    .srv-offline .ip-box { border-color: #7f1d1d; }
+
     .list { margin: 0 0 14px 18px; color: #cbd5e1; font-size: 14px; }
     .list li { margin-bottom: 4px; }
     .btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -74,7 +105,6 @@
     .btn.alt { background: #1b2647; border-color: #475569; color: #e2e8f0; }
     .btn.go { background: #15803d; border-color: #4ade80; }
     .btn.discord { background: #4f46e5; border-color: #818cf8; }
-    .btn.tg { background: #0284c7; border-color: #38bdf8; }
     .ranks {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 12px; margin-top: 12px;
@@ -204,8 +234,8 @@
     <div class="grid">
       <section class="card" id="server">
         <div class="head">
-          <h2>Сервер и Сообщество</h2>
-          <span class="pill" id="srvPill">Проверка</span>
+          <h2>Сервер и Discord</h2>
+          <span class="pill" id="srvPill"><span class="dot"></span><span id="srvStatusText">Проверка</span></span>
         </div>
         <p class="muted" id="srvDesc">Проверяем статус сервера...</p>
         <div class="ip-box">
@@ -216,14 +246,13 @@
           <button class="btn" type="button" id="refreshBtn">Обновить</button>
           <a class="btn alt" id="shopBtn" href="https://trademc.org" target="_blank" rel="noopener">Магазин</a>
           <a class="btn discord" id="dcBtn" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
-          <a class="btn tg" id="tgBtn" href="https://t.me" target="_blank" rel="noopener">Telegram</a>
         </div>
       </section>
 
       <section class="card" id="fs">
         <div class="head">
           <h2>FriendShield</h2>
-          <span class="pill ok">v1.0 • GPG Verified</span>
+          <span class="pill ok"><span class="dot"></span>v1.0 • GPG Verified</span>
         </div>
         <p class="muted">Утилита для очистки, защиты и подготовки системы на ПК и Android.</p>
         <ul class="list">
@@ -339,7 +368,7 @@
     <section class="card" id="security">
       <div class="head">
         <h2>Сквозное шифрование и защита данных</h2>
-        <span class="pill ok">E2EE • TLS 1.3 • SHA-256</span>
+        <span class="pill ok"><span class="dot"></span>E2EE • TLS 1.3 • SHA-256</span>
       </div>
       <p class="muted">Ваши данные защищены на уровне браузера, платёжного шлюза и игрового сервера.</p>
       <div class="sec-grid">
@@ -366,7 +395,6 @@
     <footer class="foot">
       <div class="foot-links">
         <a id="footDc" href="https://discord.com" target="_blank" rel="noopener">Discord сервера</a>
-        <a id="footTg" href="https://t.me" target="_blank" rel="noopener">Telegram канал</a>
         <button type="button" onclick="openDoc('privacy')">Политика конфиденциальности</button>
         <button type="button" onclick="openDoc('cookies')">Файлы Cookie</button>
         <button type="button" onclick="openDoc('terms')">Пользовательское соглашение</button>
@@ -416,11 +444,11 @@
   </div>
 
   <script>
+    // ВСТАВЬТЕ СЮДА СВОЮ ССЫЛКУ НА DISCORD
     const CFG = {
       ip: "blaidemc.aternos.me",
       shop: "https://trademc.org",
       discord: "https://discord.com",
-      telegram: "https://t.me",
       release: "https://github.com",
       ranks: [
         { name: "донат+", price: "25 ₽" },
@@ -472,9 +500,7 @@
     document.getElementById("srvIp").textContent = CFG.ip;
     document.getElementById("shopBtn").href = CFG.shop;
     document.getElementById("dcBtn").href = CFG.discord;
-    document.getElementById("tgBtn").href = CFG.telegram;
     document.getElementById("footDc").href = CFG.discord;
-    document.getElementById("footTg").href = CFG.telegram;
     document.getElementById("dlPc").href = CFG.release;
     document.getElementById("dlApk").href = CFG.release;
 
@@ -504,26 +530,36 @@
     });
 
     async function checkServer() {
+      const card = document.getElementById("server");
       const pill = document.getElementById("srvPill");
+      const statusText = document.getElementById("srvStatusText");
       const desc = document.getElementById("srvDesc");
+
+      card.classList.remove("srv-online", "srv-offline");
       pill.className = "pill";
-      pill.textContent = "Проверка";
+      statusText.textContent = "Проверка...";
+
       try {
         const res = await fetch("https://mcsrvstat.us" + encodeURIComponent(CFG.ip));
         const d = await res.json();
         if (d && d.online) {
+          card.classList.add("srv-online");
           pill.className = "pill ok";
-          pill.textContent = "Онлайн";
-          desc.textContent = `Игроков: ${d.players ? `${d.players.online}/${d.players.max}` : "0/0"}${d.version ? " • " + d.version : ""}`;
+          const onlineCount = d.players ? d.players.online : 0;
+          const maxCount = d.players ? d.players.max : 0;
+          statusText.textContent = `Онлайн: ${onlineCount}/${maxCount}`;
+          desc.textContent = `Сервер работает • Игроков: ${onlineCount} из ${maxCount}${d.version ? " • Версия " + d.version : ""}`;
         } else {
+          card.classList.add("srv-offline");
           pill.className = "pill off";
-          pill.textContent = "Оффлайн";
-          desc.textContent = "Сервер сейчас выключен.";
+          statusText.textContent = "Оффлайн (0/0)";
+          desc.textContent = "Сервер сейчас выключен — онлайна нет.";
         }
       } catch {
+        card.classList.add("srv-offline");
         pill.className = "pill off";
-        pill.textContent = "Оффлайн";
-        desc.textContent = "Не удалось получить статус.";
+        statusText.textContent = "Оффлайн";
+        desc.textContent = "Сервер недоступен или выключен.";
       }
     }
 
@@ -578,6 +614,8 @@
 
     document.getElementById("refreshBtn").addEventListener("click", checkServer);
     checkServer();
+    // Автообновление статуса каждые 30 секунд
+    setInterval(checkServer, 30000);
     initCryptoSession();
   </script>
 </body>
