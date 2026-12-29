@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blaidemc — Сервер, FriendShield и Защита данных</title>
+  <title>Blaidemc — Сервер, Правила, FriendShield и Защита</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -73,6 +73,8 @@
     .btn:hover:not(:disabled) { filter: brightness(1.1); }
     .btn.alt { background: #1b2647; border-color: #475569; color: #e2e8f0; }
     .btn.go { background: #15803d; border-color: #4ade80; }
+    .btn.discord { background: #4f46e5; border-color: #818cf8; }
+    .btn.tg { background: #0284c7; border-color: #38bdf8; }
     .ranks {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 12px; margin-top: 12px;
@@ -92,6 +94,36 @@
       border-radius: 10px; padding: 12px; font-size: 13px; color: #cbd5e1;
     }
     .sec-item strong { display: block; color: #38bdf8; margin-bottom: 4px; font-size: 14px; }
+
+    /* Стили категорий правил по наказаниям */
+    .rules-list {
+      display: flex; flex-direction: column; gap: 12px; margin-top: 10px;
+    }
+    .rule-box {
+      background: #0b1020; border: 1px solid #2a3b69;
+      border-radius: 10px; padding: 14px;
+    }
+    .rule-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #1e293b;
+    }
+    .rule-badge {
+      font-size: 12px; font-weight: 800; padding: 3px 10px;
+      border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-ban { background: #451a1a; color: #fca5a5; border: 1px solid #7f1d1d; }
+    .badge-warn { background: #422006; color: #fdba74; border: 1px solid #7c2d12; }
+    .badge-jail { background: #3b0764; color: #e9d5ff; border: 1px solid #581c87; }
+    .badge-mute { background: #172554; color: #93c5fd; border: 1px solid #1e3a8a; }
+    .badge-kick { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+    .rule-ul {
+      list-style: none; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 6px 16px; font-size: 13px; color: #cbd5e1;
+    }
+    .rule-ul li { padding: 3px 0; }
+    .rule-ul span { color: #94a3b8; font-weight: 600; }
+
     .hash-line {
       margin-top: 12px; padding: 8px 12px; background: #0b1020;
       border: 1px dashed #2a3b69; border-radius: 8px;
@@ -106,7 +138,7 @@
       display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
       margin-bottom: 8px;
     }
-    .foot-links button {
+    .foot-links button, .foot-links a {
       background: none; border: none; color: #7dd3fc; font-size: 13px;
       cursor: pointer; text-decoration: underline; font-family: inherit;
     }
@@ -156,8 +188,9 @@
       <div class="logo">BLAIDE<span>MC</span></div>
       <nav class="nav">
         <a href="#server">Сервер</a>
-        <a href="#fs">FriendShield</a>
+        <a href="#rules">Наказания и правила</a>
         <a href="#ranks">Привилегии</a>
+        <a href="#fs">FriendShield</a>
         <a href="#security">Шифрование</a>
         <button type="button" onclick="openDoc('privacy')">Политика</button>
       </nav>
@@ -166,7 +199,7 @@
     <div class="grid">
       <section class="card" id="server">
         <div class="head">
-          <h2>Сервер</h2>
+          <h2>Сервер и Сообщество</h2>
           <span class="pill" id="srvPill">Проверка</span>
         </div>
         <p class="muted" id="srvDesc">Проверяем статус сервера...</p>
@@ -177,6 +210,8 @@
         <div class="btns">
           <button class="btn" type="button" id="refreshBtn">Обновить</button>
           <a class="btn alt" id="shopBtn" href="https://trademc.org" target="_blank" rel="noopener">Магазин</a>
+          <a class="btn discord" id="dcBtn" href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+          <a class="btn tg" id="tgBtn" href="https://t.me" target="_blank" rel="noopener">Telegram</a>
         </div>
       </section>
 
@@ -196,6 +231,96 @@
         </div>
       </section>
     </div>
+
+    <section class="card" id="rules">
+      <div class="head">
+        <h2>Правила сервера и мера наказаний</h2>
+        <span class="pill">Регламент Blaidemc</span>
+      </div>
+      <p class="muted">Ниже указано, за какие именно нарушения и какое наказание назначается администрацией сервера.</p>
+
+      <div class="rules-list">
+        <!-- BAN -->
+        <div class="rule-box">
+          <div class="rule-head">
+            <strong>Блокировка аккаунта или устройства</strong>
+            <span class="rule-badge badge-ban">Наказание: BAN</span>
+          </div>
+          <ul class="rule-ul">
+            <li>• 1. ИЗП (читы и софт) — <span>Ban 30 дней / навсегда</span></li>
+            <li>• 2. Реклама сторонних ресурсов — <span>Ban навсегда</span></li>
+            <li>• 3. ППВ (передан / продан / взломан) — <span>Ban навсегда</span></li>
+            <li>• 4. Обход наказания (с твинка) — <span>Permanent Ban (по железу)</span></li>
+            <li>• 5. Оск / упом. родных — <span>Ban 1–30 дней</span></li>
+            <li>• 6. Обман администрации — <span>Ban 5–30 дней</span></li>
+            <li>• 7. Слив / фейк-жалоба на игрока — <span>Ban 10–30 дней</span></li>
+            <li>• 8. Вредительство / слив банк. карты — <span>Ban 5–30 дней</span></li>
+            <li>• 9. Масс. нарушения (рецидив) — <span>Ban 5–30 дней</span></li>
+          </ul>
+        </div>
+
+        <!-- WARN -->
+        <div class="rule-box">
+          <div class="rule-head">
+            <strong>Предупреждение на игровой аккаунт</strong>
+            <span class="rule-badge badge-warn">Наказание: WARN</span>
+          </div>
+          <ul class="rule-ul">
+            <li>• 10. Офф от ареста / смерти / РП — <span>Варн</span></li>
+            <li>• 11. ДМ в ЗЗ (Зелёная Зона) — <span>Варн</span></li>
+            <li>• 12. СК (SK) — <span>Варн</span></li>
+            <li>• 13. ТК (TK — убийство своих) — <span>Варн</span></li>
+            <li>• 14. Уход от наказания / игнор админа — <span>Варн</span></li>
+          </ul>
+        </div>
+
+        <!-- JAIL -->
+        <div class="rule-box">
+          <div class="rule-head">
+            <strong>Заключение в деморган (отработка срока)</strong>
+            <span class="rule-badge badge-jail">Наказание: JAIL (Деморган)</span>
+          </div>
+          <ul class="rule-ul">
+            <li>• 15. ДМ (DM) — <span>Деморган 60–120 мин</span></li>
+            <li>• 16. ДБ (DB) — <span>Деморган 60–120 мин</span></li>
+            <li>• 17. РК (RK) — <span>Деморган 60–120 мин</span></li>
+            <li>• 18. Багоюз — <span>Деморган 60–120 мин</span></li>
+            <li>• 19. Правила ограблений / похищений — <span>Деморган 60–120 мин</span></li>
+            <li>• 20. ПГ (PG) — <span>Деморган 60 мин</span></li>
+            <li>• 21. РП в свою сторону (обман в /do) — <span>Деморган 60 мин</span></li>
+            <li>• 22. НонРП (NonRP) — <span>Деморган 30–60 мин</span></li>
+            <li>• 23. Провокация на ДМ / СК — <span>Деморган 30–60 мин</span></li>
+            <li>• 24. БХ (BH — прыжки для скорости) — <span>Деморган 15–30 мин</span></li>
+          </ul>
+        </div>
+
+        <!-- MUTE -->
+        <div class="rule-box">
+          <div class="rule-head">
+            <strong>Блокировка игрового чата</strong>
+            <span class="rule-badge badge-mute">Наказание: MUTE</span>
+          </div>
+          <ul class="rule-ul">
+            <li>• 25. Оск / неадекват в OOC — <span>Мут 60–180 мин</span></li>
+            <li>• 26. МГ (MG) — <span>Мут 30–60 мин</span></li>
+            <li>• 27. Флуд / капс / спам — <span>Мут 20–60 мин</span></li>
+            <li>• 28. НонРП отыгровки (/me, /do, /try) — <span>Мут 20–40 мин</span></li>
+          </ul>
+        </div>
+
+        <!-- KICK -->
+        <div class="rule-box">
+          <div class="rule-head">
+            <strong>Принудительное отключение от сервера</strong>
+            <span class="rule-badge badge-kick">Наказание: KICK</span>
+          </div>
+          <ul class="rule-ul">
+            <li>• 29. Помеха админам / ивентам / АФК без ЕСК — <span>Кик</span></li>
+            <li>• 30. НонРП ник — <span>Просьба сменить / Кик до смены</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="card" id="ranks">
       <div class="head">
@@ -235,6 +360,8 @@
 
     <footer class="foot">
       <div class="foot-links">
+        <a id="footDc" href="https://discord.com" target="_blank" rel="noopener">Discord сервера</a>
+        <a id="footTg" href="https://t.me" target="_blank" rel="noopener">Telegram канал</a>
         <button type="button" onclick="openDoc('privacy')">Политика конфиденциальности</button>
         <button type="button" onclick="openDoc('cookies')">Файлы Cookie</button>
         <button type="button" onclick="openDoc('terms')">Пользовательское соглашение</button>
@@ -244,7 +371,7 @@
     </footer>
   </div>
 
-  <!-- Обязательное окно согласия (галочка снята, сайт заблокирован до подтверждения) -->
+  <!-- Обязательное окно согласия -->
   <div class="modal-bg" id="consentModal">
     <div class="modal">
       <div class="modal-head">
@@ -256,7 +383,7 @@
         <ul>
           <li><strong>1. Файлы Cookie и LocalStorage:</strong> вы соглашаетесь на сохранение технических файлов Cookie в вашем браузере для запоминания вашего выбора и корректной работы магазина привилегий TradeMC.</li>
           <li><strong>2. Сквозное шифрование и криптозащита:</strong> все соединения защищены шифрованием TLS, а ваши игровые идентификаторы на сервере обрабатываются необратимым криптографическим хешированием SHA-256.</li>
-          <li><strong>3. Обработка технических данных:</strong> при подключении к серверу фиксируются ваш игровой никнейм, версия клиента и зашифрованный хеш сессии для защиты от взлома.</li>
+          <li><strong>3. Соблюдение регламента сервера:</strong> вы ознакомлены с системой наказаний (BAN, WARN, JAIL, MUTE, KICK) и обязуетесь соблюдать правила проекта Blaidemc.</li>
           <li><strong>4. Покупка цифровых привилегий:</strong> оплата рангов проходит через защищённый шлюз TradeMC; после выдачи привилегии на аккаунт средства возврату не подлежат.</li>
           <li><strong>5. Использование FriendShield:</strong> вы подтверждаете, что скачиваете утилиту с официального GitHub-репозитория и используете её для очистки кэша и временных файлов на своём устройстве.</li>
         </ul>
@@ -265,7 +392,7 @@
       <div class="modal-foot">
         <label class="check-label">
           <input type="checkbox" id="agreeCheck" />
-          <span>Я принимаю Политику конфиденциальности, использование Cookie и условия сквозного шифрования</span>
+          <span>Я принимаю Политику конфиденциальности, правила сервера, использование Cookie и условия сквозного шифрования</span>
         </label>
         <button class="btn go" type="button" id="agreeBtn" onclick="confirmConsent()" disabled>Принять и продолжить</button>
       </div>
@@ -287,6 +414,8 @@
     const CFG = {
       ip: "blaidemc.aternos.me",
       shop: "https://trademc.org",
+      discord: "https://discord.com",
+      telegram: "https://t.me",
       release: "https://github.com",
       ranks: [
         { name: "PLUS", price: "25 ₽" },
@@ -327,7 +456,7 @@
         title: "Пользовательское соглашение",
         html: `
           <h3>1. Правила использования</h3>
-          <p>Пользователь обязуется соблюдать правила игрового сервера Blaidemc, не использовать вредоносное ПО и не предпринимать попыток взлома инфраструктуры.</p>
+          <p>Пользователь обязуется соблюдать регламент игрового сервера Blaidemc (пункты 1–30), не использовать вредоносное ПО и не предпринимать попыток взлома инфраструктуры.</p>
           <h3>2. Привилегии и возврат средств</h3>
           <p>Покупка привилегий (PLUS, ZET, NENSIS, ANGEL, PIKA, KABAIT) является добровольной поддержкой проекта с получением внутриигровых бонусов. После активации услуги на аккаунт возврат средств не производится.</p>
         `
@@ -336,6 +465,10 @@
 
     document.getElementById("srvIp").textContent = CFG.ip;
     document.getElementById("shopBtn").href = CFG.shop;
+    document.getElementById("dcBtn").href = CFG.discord;
+    document.getElementById("tgBtn").href = CFG.telegram;
+    document.getElementById("footDc").href = CFG.discord;
+    document.getElementById("footTg").href = CFG.telegram;
     document.getElementById("dlPc").href = CFG.release;
     document.getElementById("dlApk").href = CFG.release;
 
